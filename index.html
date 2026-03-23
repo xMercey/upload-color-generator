@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Color Palette Generator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Image Color Palette Generator</h1>
+      <p>Lade ein Bild hoch, extrahiere 5 Farben und prüfe den WCAG-Kontrast.</p>
+    </header>
+
+    <section class="card upload-section" id="dropZone">
+      <label for="imageUpload" class="upload-label">Bild auswählen</label>
+      <input type="file" id="imageUpload" accept="image/*" />
+      <span id="fileName" class="file-name">Keine Datei ausgewählt</span>
+      <p class="drop-hint">oder Bild hier hineinziehen</p>
+    </section>
+
+    <section class="grid">
+      <div class="card preview-card">
+        <h2>Bildvorschau</h2>
+        <div class="image-preview-wrapper">
+          <img id="previewImage" alt="Bildvorschau" />
+          <p id="placeholderText">Noch kein Bild ausgewählt</p>
+        </div>
+        <canvas id="imageCanvas"></canvas>
+      </div>
+
+      <div class="card palette-card">
+        <h2>Palette</h2>
+        <div id="paletteContainer" class="palette-container">
+          <div class="color-box">
+            <div class="color"></div>
+            <div class="color-info">
+              <p class="hex-value">#000000</p>
+              <p class="rgb-value">rgb(0, 0, 0)</p>
+              <div class="color-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="use-btn" data-role="text">Text</button>
+                <button class="use-btn" data-role="bg">BG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color"></div>
+            <div class="color-info">
+              <p class="hex-value">#000000</p>
+              <p class="rgb-value">rgb(0, 0, 0)</p>
+              <div class="color-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="use-btn" data-role="text">Text</button>
+                <button class="use-btn" data-role="bg">BG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color"></div>
+            <div class="color-info">
+              <p class="hex-value">#000000</p>
+              <p class="rgb-value">rgb(0, 0, 0)</p>
+              <div class="color-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="use-btn" data-role="text">Text</button>
+                <button class="use-btn" data-role="bg">BG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color"></div>
+            <div class="color-info">
+              <p class="hex-value">#000000</p>
+              <p class="rgb-value">rgb(0, 0, 0)</p>
+              <div class="color-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="use-btn" data-role="text">Text</button>
+                <button class="use-btn" data-role="bg">BG</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-box">
+            <div class="color"></div>
+            <div class="color-info">
+              <p class="hex-value">#000000</p>
+              <p class="rgb-value">rgb(0, 0, 0)</p>
+              <div class="color-actions">
+                <button class="copy-btn">Copy</button>
+                <button class="use-btn" data-role="text">Text</button>
+                <button class="use-btn" data-role="bg">BG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card contrast-card">
+      <h2>WCAG Contrast Checker</h2>
+
+      <div class="contrast-controls">
+        <div class="input-group">
+          <label for="foregroundColor">Textfarbe</label>
+          <input type="color" id="foregroundColor" value="#111111" />
+          <input type="text" id="foregroundHex" value="#111111" maxlength="7" />
+        </div>
+
+        <div class="input-group">
+          <label for="backgroundColor">Hintergrundfarbe</label>
+          <input type="color" id="backgroundColor" value="#ffffff" />
+          <input type="text" id="backgroundHex" value="#ffffff" maxlength="7" />
+        </div>
+      </div>
+
+      <div class="contrast-preview" id="contrastPreview">
+        Beispieltext für Kontrastprüfung
+      </div>
+
+      <div class="contrast-result">
+        <p><strong>Kontrastverhältnis:</strong> <span id="contrastRatio">-</span></p>
+        <p><strong>WCAG Small Text AA:</strong> <span id="aaSmall">-</span></p>
+        <p><strong>WCAG Large Text AA:</strong> <span id="aaLarge">-</span></p>
+        <p><strong>WCAG AAA:</strong> <span id="aaa">-</span></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
