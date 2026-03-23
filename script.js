@@ -244,9 +244,11 @@ function showCopySuccess(element) {
     const originalText = element.textContent;
 
     element.textContent = "Copied!";
+    element.style.backgroundColor = "#16a34a";
 
     setTimeout(function () {
         element.textContent = originalText;
+        element.style.backgroundColor = "";
     }, 1000);
 }
 
